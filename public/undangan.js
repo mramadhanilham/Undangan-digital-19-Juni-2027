@@ -1,6 +1,28 @@
-(()=>{
-$('#nama').value=$('#penerima').textContent;
-const inside=$('main');
+const $=s=>document.querySelector(s);
+const query=new URLSearchParams(location.search);
+const guest=(query.get('to')||query.get('kepada')||query.get('untuk')||'').trim().replace(/\s+/g,' ').slice(0,75);
+if(guest){
+ $('#penerima').textContent=guest;
+ $('#nama').value=guest;
+ if(guest.length>24)$('#penerima').style.fontSize='1.22rem';
+}
+const audio=$('#audio'),music=$('#music');
+let touched=false;
+audio.volume=.45;
+function syncSound(){
+ music.setAttribute('aria-pressed',String(!audio.paused));
+ music.title=audio.paused?'Putar musik':'Jeda musik';
+ music.setAttribute('aria-label',music.title);
+}
+audio.onpause=audio.onplay=syncSound;
+function play(){audio.play().catch(syncSound)}
+music.onclick=()=>{touched=true;if(audio.paused)play();else audio.pause()};
+for(let i=0;i<46;i++){
+ let item=document.createElement('i');
+ item.style.cssText='left:'+Math.random()*100+'%;top:'+(Math.random()*90+20)+'%;animation-delay:-'+Math.random()*9+'s;animation-duration:'+(4+Math.random()*7)+'s';
+ $('#light').appendChild(item);
+}
+const inside=$('main'),front=$('#sampul');
 function displayInside(opened){
  front.hidden=opened;inside.hidden=!opened;scheduleCover();
  document.body.classList.toggle('inside',opened);
@@ -54,7 +76,7 @@ let lastPayload='', requestId;
 form.onsubmit=async event=>{
  event.preventDefault();
  if(submit.disabled)return;
- const isNetlify=false;
+ const isNetlify=form.name==='RSVP';
  if(location.protocol==='file:'||(isNetlify&&!form.querySelector('input[name="form-name"]'))){
   note.textContent='Formulir belum aktif di halaman ini. Silakan gunakan tautan undangan yang sudah aktif.';
   note.classList.add('gagal');return;
@@ -88,6 +110,39 @@ form.onsubmit=async event=>{
   fields.forEach(el=>el.disabled=false);updateFields();
  }finally{clearTimeout(timer);form.removeAttribute('aria-busy')}
 };
+const covers=[...document.querySelectorAll('.paintings img')];
+const choices=[...document.querySelectorAll('.pager button:not(#toggleSlides)')];
+const toggle=$('#toggleSlides'),motion=matchMedia('(prefers-reduced-motion:reduce)');
+let rotating=!motion.matches,currentCover=0,coverTask;
+function scheduleCover(){
+ clearInterval(coverTask);
+ toggle.classList.toggle('paused',!rotating);
+ toggle.setAttribute('aria-label',rotating?'Jeda pergantian foto':'Putar pergantian foto');
+ if(rotating&&!front.hidden&&!document.hidden)coverTask=setInterval(()=>setCover(currentCover+1,false),6000);
+}
+function setCover(n,manual=true){
+ currentCover=(n+covers.length)%covers.length;
+ covers.forEach((img,i)=>{
+  img.classList.toggle('shown',i===currentCover);
+  img.setAttribute('aria-hidden',String(i!==currentCover));
+  choices[i].setAttribute('aria-pressed',String(i===currentCover));
+ });
+ if(manual){rotating=false;scheduleCover()}
+}
+choices.forEach((b,i)=>b.onclick=()=>setCover(i));
+toggle.onclick=()=>{rotating=!rotating;scheduleCover()};
+let startPosition;
+$('.paintings').addEventListener('touchstart',e=>startPosition=e.touches[0],{passive:true});
+$('.paintings').addEventListener('touchend',e=>{
+ if(!startPosition)return;
+ const dx=e.changedTouches[0].clientX-startPosition.clientX,dy=e.changedTouches[0].clientY-startPosition.clientY;
+ if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))setCover(currentCover-Math.sign(dx));
+ startPosition=null;
+},{passive:true});
+document.addEventListener('visibilitychange',scheduleCover);
+motion.addEventListener?.('change',()=>{if(motion.matches){rotating=false;scheduleCover()}});
+scheduleCover();
+
 const more=$('#more'),links=$('#links');
 function menu(open){
  links.hidden=!open;
@@ -124,25 +179,40 @@ document.querySelectorAll('dialog').forEach(d=>{
   if(e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))d.close();
  });
 });
-const toast=$('#toast');
+const share=$('#bagikan'),statusLine=$('#shareStatus'),toast=$('#toast');
 let noticeTimer;
 async function copyText(value,notice){
  let done=false;
  try{await navigator.clipboard.writeText(value);done=true}catch{
   const box=document.createElement('textarea');
   box.style.cssText='position:fixed;top:0;left:0;opacity:0';
-  box.value=value;document.body.append(box);
+  box.value=value;(share.open?share:document.body).append(box);
   box.select();
   try{done=document.execCommand('copy')}catch{}finally{box.remove()}
  }
  const msg=done?notice:'Tekan lama teks yang ingin disalin, lalu pilih Salin.';
- toast.textContent=msg;toast.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>toast.hidden=true,3000);
+ if(share.open){
+  statusLine.textContent=msg;
+  if(!done)$('#link').select();
+ }else{
+  toast.textContent=msg;toast.hidden=false;clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>toast.hidden=true,3000);
+ }
 }
 document.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>{
  const id=el.dataset.copy;
  copyText(document.getElementById(id).textContent,id==='alamat'?'Alamat disalin.':'Nomor rekening disalin.');
 });
-
-if(window.preview){form.hidden=true;$('#buku-tamu').hidden=true;$('#konfirmasi').insertAdjacentHTML('afterend','<p>Pratinjau pemilik · RSVP tersedia untuk tamu.</p>');}
-displayInside(true);active();
-})();
+function setLink(){
+ const url=new URL('/',location.href);
+ const person=$('#target').value.trim();
+ if(person)url.searchParams.set('to',person);
+ $('#link').value=url.href;
+ statusLine.textContent='';
+ const text='Assalamu’alaikum warahmatullahi wabarakatuh.\n\n'+(person?'Kepada Yth. '+person+',\n\n':'')+'Dengan bahagia kami mengundang Anda ke pernikahan Yaasinta & Ilham pada Sabtu, 19 Juni 2027 di Graha UPB, Pontianak.\n\nAkad nikah pukul 09.00 WIB sampai selesai.\nResepsi pukul 13.30–17.00 WIB.\n\nUndangan dan konfirmasi kehadiran\n'+url.href+'\n\nTerima kasih atas doa dan restu Anda.';
+ $('#sendWA').href='https://wa.me/?text='+encodeURIComponent(text);
+}
+$('#share').onclick=()=>{setLink();share.showModal()};
+$('#copyURL').onclick=()=>copyText($('#link').value,'Tautan undangan disalin.');
+$('#link').onclick=e=>e.target.select();
+$('#target').oninput=setLink;

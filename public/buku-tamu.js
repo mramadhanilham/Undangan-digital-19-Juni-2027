@@ -31,6 +31,16 @@
   for(const entry of items.slice(0,visible)){
    const row=document.createElement('article'),name=document.createElement('h4'),text=document.createElement('p');
    name.textContent=entry.nama;text.textContent=entry.pesan;
+   if(moderator||(isNetlify&&location.hash==='#kelola-ucapan')){
+    const del=document.createElement('button');del.type='button';del.textContent='Hapus';
+    del.onclick=async()=>{
+     if(!confirm('Hapus ucapan dari '+entry.nama+'?'))return;
+     const token=isNetlify?prompt('Masukkan kunci pengelola ucapan.'):'';
+     if(isNetlify&&!token)return;
+     try{await api('DELETE',{id:entry.id},token);await read()}catch{info.textContent='Ucapan belum terhapus. Periksa akses pengelola dan coba lagi.'}
+    };
+    row.append(del);
+   }
    row.append(name,text);list.append(row);
   }
   more.hidden=visible>=items.length;

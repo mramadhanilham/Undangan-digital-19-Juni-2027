@@ -203,7 +203,12 @@ dialog::backdrop{background:#051c1bf0}
 #penutup .actions{margin-top:32px}
 .border{border-color:var(--ink);color:var(--ink);background:none}
 .border:hover{color:var(--paper)}
+#bagikan{width:540px;padding:48px 26px 25px}
+#bagikan label{text-align:left;margin-top:20px}
 #link{margin:12px 0 17px;font-size:.9rem}
+#bagikan img{display:block;margin:24px auto 10px;max-width:100%}
+#bagikan .btn{font-size:.95rem;padding-inline:20px}
+#shareStatus{color:var(--copper);margin-top:8px}
 #toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#fff8e9;color:var(--ink);z-index:12;padding:12px 20px;border-radius:10px;box-shadow:0 4px 28px #0f302b44}
 @media(max-width:900px){
 nav{gap:0;justify-content:space-evenly}
@@ -225,6 +230,8 @@ nav .wide{display:none}
 .pair a{margin-top:12px}
 .banks>div+div{border:0;border-top:1px solid #ffe0b055;padding-top:25px}
 #penutup .btn{width:245px}
+#bagikan{padding-inline:18px}
+#bagikan .btn{width:100%}
 .choose{column-gap:18px}
 .guest p{font-size:.84rem}
 }
@@ -340,8 +347,3 @@ nav .wide{display:none}
 #diterima a{display:inline-block;margin-top:14px;text-underline-offset:4px;text-decoration:underline}
 @media(max-width:800px){.buku{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(max-width:380px){nav>a[href="#ucapan"]{display:none}}
-#locked{display:grid;place-items:center;background:#fffbf4 url(kapuas.webp) center/100% 100% no-repeat;min-height:100svh;padding:10vw 7vw}
-#locked h1{font-size:clamp(3rem,7vw,7rem);margin:24px auto}
-#locked p{max-width:410px;margin:0 auto}
-#masalah:not(:empty){grid-column:1;font-size:1rem;color:#902a22;margin:10px auto}
-@media(max-width:760px){#locked{background-image:url(kapuas-vertikal.webp)}}
