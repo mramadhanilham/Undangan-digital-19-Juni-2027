@@ -1,0 +1,39 @@
+@font-face{font-family:Jost;src:url(/Jost_400Regular.woff)}@font-face{font-family:Seri;src:url(/CormorantGaramond_400Regular.woff)}@font-face{font-family:Seri;src:url(/CormorantGaramond_400Regular_Italic.woff);font-style:italic}
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--green:#143e38;--rust:#8e482b;--line:#ddcbb5}
+body{background:#fffaf3;color:var(--green);margin:0;font:1.02rem/1.5 Jost,sans-serif}
+header{text-align:center;background:#fffaef url(/kapuas.webp) center/100% 100%;padding:48px 8px 69px}
+header span{font-size:.8rem;letter-spacing:.19em}header p{margin:2px;color:var(--rust)}
+h1,h2{font:400 clamp(2.2rem,4vw,3rem)/1.1 Seri,serif;margin:0}
+h1{font-style:italic;font-size:clamp(3.3rem,6.5vw,5.9rem);margin:6px 0}
+main{max-width:1240px;padding:18px 4% 60px;margin:auto}
+p{margin:12px 0}button,a,input,textarea{font:inherit}
+button,a{color:var(--green);cursor:pointer;text-underline-offset:4px}
+button,.act{border-radius:40px;background:transparent;border:1px solid #bba990;padding:9px 16px;text-decoration:none;display:inline-block}
+button:hover,.act:hover{background:#faead8}
+button:disabled{opacity:.5;cursor:default}
+button.primary,#masuk button,.act{background:var(--green);color:white;border-color:var(--green)}
+label{display:block;margin:21px 0 6px}
+input,textarea{display:block;border:1px solid var(--line);border-radius:7px;padding:11px 15px;background:#fffefd;color:var(--green);width:100%}
+input[type=file]{margin-top:12px}
+#masuk,dialog{margin:18px auto;width:min(95%,480px);padding:clamp(20px,4vw,38px);border:1px solid var(--line);background:#fffefa;border-radius:14px;color:var(--green)}
+dialog{margin:auto;width:min(95%,560px)}dialog::backdrop{background:#0c282696}
+#masuk button,#save,#manual button{width:100%;margin-top:16px}
+#cancel{padding:0;width:40px;height:40px;font-size:24px}
+.tools,nav,.actions{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav button,.small button:not(.primary){border:none;border-radius:0;padding:8px 3px}
+nav{gap:26px}nav button{font-size:1.15rem}
+nav .active{box-shadow:inset 0 -2px var(--rust);color:var(--rust)}
+.small{gap:18px;font-size:.95rem}
+#pesan,#feedback,#private{color:var(--rust);text-align:center}
+#pesan:not(:empty){position:sticky;top:4px;z-index:2;background:#ffefd6;padding:12px;margin-bottom:12px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));margin:24px 0 36px;background:#153f39;color:#fff8ec;padding:25px 10px;gap:20px 0;border-radius:12px;text-align:center;font-size:.95rem}
+#stats b{display:block;font:400 2.4rem/1.18 Seri,serif;color:#f8d59d}
+.filter{margin:24px 0 15px}.filter input{max-width:350px}
+.grid{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:14px 12px;font-weight:400;border-bottom:1px solid #e5d8c8;white-space:pre-wrap;overflow-wrap:anywhere;max-width:360px}th{background:#f6e6d3;color:#7b4027}
+.actions{justify-content:flex-start;gap:8px}.actions>*{font-size:.91rem;padding:7px 12px}
+.actions .danger{color:#9d3429;border:0}
+#pages{margin-top:20px}
+#empty{text-align:center;padding:42px 15px;font:italic 1.75rem Seri,serif}
+@media(max-width:800px){header{background-image:url(/kapuas-vertikal.webp);padding:40px 8px 50px}#stats{grid-template-columns:repeat(2,1fr);margin:12px 0 25px}.tools,.small{gap:10px 14px}main{padding-inline:5%}table,tbody,tr,td{display:block;max-width:none}thead{display:none}tr{border-top:1px solid var(--line);padding:14px 0}td{border:none;padding:5px 0}td:before{content:attr(data-label);display:inline-block;color:#855020;min-width:32%;font-size:.9rem}td:last-child:before{display:none}.actions{margin-top:9px}.filter input{max-width:100%}nav{width:100%;justify-content:space-around}.small{font-size:.92rem}.small button{padding:9px 6px}}
